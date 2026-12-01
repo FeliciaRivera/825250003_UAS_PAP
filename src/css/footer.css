@@ -1,0 +1,256 @@
+/* File CSS eksternal untuk bagian bawah halaman:
+   bagian di atas footer, footer 4 kolom, baris hak cipta 1 kolom. */
+
+
+.ajakan-sewa {
+  text-align: center;
+}
+
+.ajakan-sewa h2 {
+  font-size: 45px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--tz-gelap);
+}
+
+.ajakan-sewa p {
+  width: 55%;
+  margin: 0 auto;
+  padding-top: 10px;
+  line-height: 25px;
+}
+
+.ajakan-sewa .tombol-garis {
+  margin-top: 30px;
+}
+
+@media (max-width: 767.98px) {
+  .ajakan-sewa h2 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+
+  .ajakan-sewa p {
+    width: 100%;
+  }
+}
+
+/* FOOTER */
+
+/* Footer biru tua #112442 sesuai demo. Lebar isinya 1200px mengikuti aturan .container di index.css */
+.tz-footer {
+  background-color: var(--tz-footer);
+  padding: 80px 0 0;
+  color: #f7f9fb;
+}
+
+.footer-logo {
+  width: 142px;
+  margin-bottom: 20px;
+}
+
+.tz-footer p {
+  font-size: 16px;
+  line-height: 27px;
+  color: #f7f9fb;
+}
+
+.tz-footer h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 50px;
+  color: #f7f9fb;
+  margin-bottom: 15px;
+}
+
+/* Ikon media sosial bulat abu-abu, menjadi putih dengan ikon biru saat disorot */
+.footer-sosial {
+  display: flex;
+  gap: 10px;
+}
+
+.footer-sosial a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #69727d;
+  color: #ffffff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+.footer-sosial a:hover {
+  background-color: #ffffff;
+  color: #00adee;
+}
+
+.footer-tautan,
+.footer-kontak {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-tautan a {
+  font-size: 16px;
+  line-height: 30px;
+  color: #ffffff;
+  transition: 0.3s;
+}
+
+.footer-tautan a:hover {
+  color: var(--tz-biru);
+}
+
+.footer-kontak li {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  line-height: 31px;
+  color: #ffffff;
+}
+
+.footer-kontak .ikon {
+  flex-shrink: 0;
+  font-size: 20px;
+  margin-top: 6px;
+  color: #6ec1e4;
+}
+
+/* Galeri 2 x 2: ada jarak antara kolom kiri dan kanan, tetapi gambar atas dan bawah saling menempel */
+.footer-galeri {
+  max-width: 270px;
+  margin-top: 0;
+}
+
+.footer-galeri img {
+  display: block;
+  width: 100%;
+  height: 76px;
+  object-fit: cover;
+}
+
+/* Garis tipis dan hak cipta di bagian paling bawah */
+.footer-bawah {
+  margin-top: 40px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.footer-bawah span {
+  color: var(--tz-biru);
+}
+
+/* TOMBOL SCROLL-UP (KANAN LAYAR) */
+
+/* Lingkaran gelap berisi panah ke atas, diletakkan di kanan bawah layar.
+   Tersembunyi sampai halaman digulir, lalu muncul naik perlahan. */
+.scroll-up {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  z-index: 1040;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background-color: #212529;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: 0.3s;
+}
+
+.scroll-up.tampil {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.scroll-up:hover {
+  background-color: var(--tz-biru);
+}
+
+/* Segitiga panah ke atas dibuat dari border CSS */
+.scroll-up span {
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 0 auto;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 11px solid #ffffff;
+}
+
+/* TOMBOL CHAT (KIRI LAYAR) */
+
+/* Lingkaran ungu berisi ikon gelembung chat di kiri bawah layar, selalu terlihat */
+.tombol-chat {
+  position: fixed;
+  left: 30px;
+  bottom: 30px;
+  z-index: 1040;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  color: #ffffff;
+  background-color: #5a3fd8;
+  box-shadow: 0 4px 12px rgba(90, 63, 216, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+.tombol-chat:hover {
+  transform: scale(1.08);
+  background-color: #4a2fc4;
+}
+
+.tombol-chat svg {
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 575.98px) {
+  .scroll-up {
+    right: 15px;
+    bottom: 15px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .tombol-chat {
+    left: 15px;
+    bottom: 15px;
+    width: 48px;
+    height: 48px;
+  }
+
+  /* Memberi ruang di kiri dan kanan agar teks hak cipta tidak tertutup kedua tombol bulat */
+  .footer-bawah .col-12 {
+    padding-left: 55px;
+    padding-right: 55px;
+  }
+}
+
+/* MODAL PESAN */
+
+/* Isian modal memakai gaya Bootstrap, hanya jarak label yang dirapikan */
+.modal-pesan .form-label {
+  color: #212529;
+  margin-bottom: 6px;
+}
+
+.modal-pesan .modal-title {
+  color: #212529;
+  font-family: 'Work Sans', sans-serif;
+}

@@ -1,0 +1,480 @@
+/* File CSS eksternal untuk halaman dalam: banner judul (breadcrumb), detail blog,
+   halaman Yesht Rent (Our Yachts), dan halaman Contact.
+   Dipanggil dari main.jsx setelah index.css. */
+
+/* HALAMAN DALAM: BANNER BREADCRUMB */
+
+/* Banner foto kapal dengan judul putih di tengah (meniru .breadcumb-area).
+   Gambar breadcumb-bg1.jpg dari website asli sudah gelap, jadi tidak diberi lapisan gelap tambahan. */
+.banner-halaman {
+  position: relative;
+  padding: 150px 0 140px;
+  background-image: url('/img/breadcumb-bg1.jpg');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.banner-halaman .container {
+  position: relative;
+}
+
+.banner-halaman h1 {
+  color: #ffffff;
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.banner-breadcrumb {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.banner-breadcrumb a {
+  color: #ffffff;
+  transition: 0.3s;
+}
+
+.banner-breadcrumb a:hover {
+  color: var(--tz-biru-muda);
+}
+
+/* Panah kecil di antara Home dan judul halaman */
+.banner-breadcrumb li + li::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 12px;
+  border-top: 2px solid #ffffff;
+  border-right: 2px solid #ffffff;
+  transform: rotate(45deg);
+  vertical-align: 2px;
+}
+
+/* Judul dan breadcrumb naik perlahan saat halaman dibuka */
+.banner-halaman .anim-teks {
+  animation: fadeInUp 0.9s ease both;
+}
+
+.banner-halaman .anim-teks:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+@media (max-width: 767.98px) {
+  .banner-halaman {
+    padding: 90px 0 80px;
+  }
+
+  .banner-halaman h1 {
+    font-size: 34px;
+  }
+}
+
+
+/* HALAMAN YESHT RENT: OUR YACHTS */
+
+/* Kotak abu-abu muda yang membungkus seluruh kartu kapal */
+.daftar-yacht-kotak {
+  padding: 20px;
+  background-color: #f2f5fa;
+}
+
+.kartu-yacht {
+  height: 100%;
+  background-color: #f2f5fa;
+  border: 1px solid rgba(136, 143, 153, 0.15);
+  border-radius: 5px;
+  overflow: hidden;
+  transition: 0.5s;
+}
+
+.kartu-yacht:hover {
+  background-color: #ffffff;
+  box-shadow: 0 10px 30px rgba(17, 37, 67, 0.08);
+}
+
+.kartu-yacht-gambar {
+  position: relative;
+  height: 244px;
+  overflow: hidden;
+}
+
+.kartu-yacht-gambar > img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.6s;
+}
+
+.kartu-yacht:hover .kartu-yacht-gambar > img:first-child {
+  transform: scale(1.08);
+}
+
+/* Bintang biru di pojok kanan atas gambar */
+.kartu-yacht-bintang {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  width: 18px;
+}
+
+.kartu-yacht .kartu-kapal-isi {
+  padding: 15px 12px 20px;
+}
+
+.kartu-yacht .kartu-kapal-isi > h4 {
+  margin-top: 10px;
+}
+
+.kartu-yacht:hover .kartu-kapal-harga a {
+  transform: scale(1);
+}
+
+@media (max-width: 575.98px) {
+  .daftar-yacht-kotak {
+    padding: 12px;
+  }
+
+  .kartu-yacht-gambar {
+    height: 220px;
+  }
+}
+
+
+/* HALAMAN CONTACT */
+
+.kontak-judul {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* Isian formulir berlatar biru sangat muda dengan garis biru tipis */
+.kontak-form .form-control {
+  padding: 12px 15px;
+  font-size: 15px;
+  color: var(--tz-gelap);
+  background-color: #e8f8fe;
+  border: 1px solid rgba(1, 173, 238, 0.25);
+  border-radius: 5px;
+}
+
+.kontak-form .form-control:focus {
+  border-color: var(--tz-biru);
+  box-shadow: none;
+}
+
+.kontak-form textarea.form-control {
+  resize: vertical;
+}
+
+.kontak-tombol {
+  width: 100%;
+  padding: 12px;
+  font-weight: 500;
+  color: var(--tz-biru);
+  background-color: #e8f8fe;
+  border: 1px solid rgba(1, 173, 238, 0.25);
+  border-radius: 30px;
+  transition: 0.5s;
+}
+
+.kontak-tombol:hover {
+  color: #ffffff;
+  background-color: var(--tz-biru);
+}
+
+/* Peta Google Maps mengikuti lebar kolom */
+.kontak-peta iframe {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 0;
+}
+
+@media (max-width: 575.98px) {
+  .kontak-judul {
+    font-size: 28px;
+  }
+
+  .kontak-peta iframe {
+    height: 320px;
+  }
+}
+
+
+/* HALAMAN DETAIL BLOG */
+
+/* Kartu artikel: gambar penuh di atas, isi artikel di bawah dengan garis tipis */
+.kartu-artikel {
+  border: 1px solid #ececec;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.kartu-artikel-gambar {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kartu-artikel-isi {
+  padding: 30px 35px 35px;
+}
+
+/* Baris tanggal dan jumlah komentar: ikon biru dalam kotak abu-abu lalu teks dalam kotak abu-abu */
+.kartu-artikel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #ececec;
+}
+
+.ikon-meta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: #f6f6f6;
+  color: var(--tz-biru-muda);
+}
+
+.ikon-meta .ikon {
+  width: 14px;
+  height: 14px;
+}
+
+.pil-meta {
+  display: inline-block;
+  padding: 8px 20px;
+  margin-right: 12px;
+  background-color: #f6f6f6;
+  color: #686868;
+  font-size: 15px;
+}
+
+a.pil-meta:hover {
+  color: var(--tz-biru);
+}
+
+.kartu-artikel-isi h3 {
+  font-size: 31px;
+  color: var(--tz-gelap);
+  margin-bottom: 15px;
+}
+
+.kartu-artikel-isi p {
+  font-size: 16px;
+  line-height: 24px;
+  color: #888f99;
+  margin-bottom: 20px;
+}
+
+.kartu-artikel-kategori {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.kartu-artikel-kategori h4 {
+  font-size: 17px;
+  color: var(--tz-gelap);
+  margin: 0;
+}
+
+.kartu-artikel-kategori a {
+  padding: 0 8px;
+  border: 1px solid #dad7d7;
+  color: #6d6d6d;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.kartu-artikel-kategori a:hover {
+  color: #ffffff;
+  background-color: var(--tz-biru);
+  border-color: var(--tz-biru);
+}
+
+/* Formulir komentar berlatar krem seperti widget sidebar */
+.kotak-komentar {
+  padding: 35px 40px 40px;
+  background-color: #f6f5ef;
+  border-radius: 5px;
+}
+
+.kotak-komentar h3 {
+  font-size: 28px;
+  color: var(--tz-gelap);
+  margin-bottom: 5px;
+}
+
+.kotak-komentar-info {
+  font-size: 14px;
+  color: #888f99;
+  margin-bottom: 20px;
+}
+
+.kotak-komentar label {
+  font-size: 14px;
+  color: #686868;
+  margin-bottom: 6px;
+}
+
+.kotak-komentar .form-control {
+  border: 1px solid #e3e3e3;
+  border-radius: 0;
+}
+
+.kotak-komentar .form-check-label {
+  font-size: 14px;
+}
+
+.tombol-komentar {
+  margin-top: 20px;
+  padding: 14px 39px;
+  border: none;
+  background-color: #14212b;
+  color: #ffffff;
+  transition: 0.3s;
+}
+
+.tombol-komentar:hover {
+  background-color: var(--tz-biru);
+}
+
+/* Widget sidebar: kotak krem dengan judul Playfair Display */
+.widget-blog {
+  padding: 30px;
+  margin-bottom: 30px;
+  background-color: #f6f5ef;
+  border-radius: 5px;
+}
+
+.widget-blog h2 {
+  font-size: 24px;
+  color: var(--tz-gelap);
+  margin-bottom: 15px;
+}
+
+.widget-blog > label {
+  font-size: 14px;
+  color: #686868;
+  margin-bottom: 8px;
+}
+
+.widget-cari {
+  display: flex;
+  gap: 10px;
+}
+
+.widget-cari .form-control {
+  border: 1px solid #e3e3e3;
+  border-radius: 0;
+}
+
+.widget-cari button {
+  padding: 12px 23px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--tz-biru-muda);
+  color: #ffffff;
+  transition: 0.3s;
+}
+
+.widget-cari button:hover {
+  background-color: var(--tz-gelap);
+}
+
+.widget-daftar {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.widget-daftar li {
+  margin-bottom: 10px;
+}
+
+.widget-daftar a {
+  font-size: 16px;
+  line-height: 26px;
+  color: #686868;
+  transition: 0.3s;
+}
+
+.widget-daftar a:hover,
+.widget-daftar a.aktif {
+  color: var(--tz-biru);
+}
+
+/* Kalender bulan ini: hari ini berwarna biru */
+.kalender {
+  width: 100%;
+  text-align: center;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.kalender th,
+.kalender td {
+  padding: 6px;
+  border: 1px solid #e5e5e5;
+  color: #444444;
+}
+
+.kalender th {
+  background-color: #f9d3dc;
+  color: #333333;
+}
+
+.kalender td.hari-ini {
+  background-color: #01adee;
+  color: #ffffff;
+}
+
+.kalender-judul {
+  margin: 10px 0 15px;
+  font-size: 14px;
+  text-align: center;
+  color: #686868;
+}
+
+.kalender-sebelumnya {
+  font-size: 14px;
+  color: #686868;
+}
+
+.kalender-sebelumnya:hover {
+  color: var(--tz-biru);
+}
+
+@media (max-width: 575.98px) {
+  .kartu-artikel-isi,
+  .kotak-komentar {
+    padding: 25px 20px;
+  }
+
+  .kartu-artikel-isi h3 {
+    font-size: 24px;
+  }
+
+  .widget-blog {
+    padding: 25px 20px;
+  }
+}
